@@ -66,10 +66,7 @@
           </StackPanel>
           <StackPanel Spacing="5">
             <TextBlock Text="输出格式" FontWeight="Medium"/>
-            <ComboBox SelectedIndex="{Binding Settings.ResponseFormat, Mode=TwoWay}">
-              <ComboBoxItem Content="wav"/>
-              <ComboBoxItem Content="mp3"/>
-            </ComboBox>
+            <TextBox Text="{Binding Settings.ResponseFormat, Mode=TwoWay}" Watermark="wav 或 mp3"/>
           </StackPanel>
         </StackPanel>
       </Border>
@@ -81,7 +78,7 @@
           <TextBlock Text="可选 JSON 对象。字段会合并到请求体顶层，例如 textLanguage。" FontSize="12" Opacity="0.65" TextWrapping="Wrap"/>
           <TextBox Text="{Binding Settings.ExtraParametersJson, Mode=TwoWay}"
                    AcceptsReturn="True" TextWrapping="Wrap" MinHeight="100"
-                   Watermark="{ &quot;textLanguage&quot;: &quot;zh&quot; }"/>
+                   Watermark="例如 {&quot;textLanguage&quot;: &quot;zh&quot;}"/>
         </StackPanel>
       </Border>
 
