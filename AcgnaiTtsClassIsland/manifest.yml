@@ -1,4 +1,4 @@
-id: AcgnaiTtsClassIsland
+id: vertors.acgnai-tts
 name: ACGNAI TTS
 description: 将 ACGNAI TTS 接入 ClassIsland 原生语音服务
 entranceAssembly: "AcgnaiTtsClassIsland.dll"
@@ -9,3 +9,5 @@ author: Vertors-awa
 repoOwner: Vertors-awa
 repoName: ACGNAI-TTS-ClassIsland
 assetsRoot: main/AcgnaiTtsClassIsland
+tagPattern: 1.*.*.*
+artifactName: AcgnaiTtsClassIsland.cipx
