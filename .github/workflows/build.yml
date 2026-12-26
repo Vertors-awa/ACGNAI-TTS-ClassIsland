@@ -1,0 +1,72 @@
+name: Build and release plugin
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore
+        run: dotnet restore ACGNAI-TTS-ClassIsland.sln
+
+      - name: Build and package
+        run: dotnet publish AcgnaiTtsClassIsland/AcgnaiTtsClassIsland.csproj -c Release -p:CreateCipx=true
+
+      - name: Upload plugin package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ACGNAI-TTS-ClassIsland-cipx
+          path: AcgnaiTtsClassIsland/cipx/*.cipx
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: ACGNAI-TTS-ClassIsland-checksums
+          path: AcgnaiTtsClassIsland/cipx/checksums.md
+          if-no-files-found: warn
+          retention-days: 14
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download package
+        uses: actions/download-artifact@v4
+        with:
+          name: ACGNAI-TTS-ClassIsland-cipx
+          path: dist
+
+      - name: Download checksums
+        uses: actions/download-artifact@v4
+        with:
+          name: ACGNAI-TTS-ClassIsland-checksums
+          path: dist
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          draft: true
+          files: |
+            dist/*.cipx
+            dist/checksums.md
