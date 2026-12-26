@@ -4,7 +4,6 @@
 
 将 ACGNAI 提供的 OpenAI 兼容 TTS API 接入 ClassIsland 原生语音服务。
 
-> 本项目是独立插件仓库。原仓库 `Vertors-awa/voice` 保持不变。
 
 ## 功能
 
@@ -29,9 +28,6 @@
 
 完整配置步骤、API 参数和常见问题见 [插件 README](./AcgnaiTtsClassIsland/README.md)。
 
-## 验证状态
-
-此插件的前身已由用户在 ClassIsland 2.0.1.1 环境验证可正常运行。本仓库是独立迁移与界面整理版本；每次发布仍以对应 GitHub Actions 构建结果为准。
 
 ## License
 
