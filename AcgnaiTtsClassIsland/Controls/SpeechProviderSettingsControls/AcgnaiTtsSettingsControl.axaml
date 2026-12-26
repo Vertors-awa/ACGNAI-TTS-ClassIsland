@@ -1,0 +1,101 @@
+<ci:SpeechProviderControlBase
+    x:Class="AcgnaiTtsClassIsland.Controls.SpeechProviderSettingsControls.AcgnaiTtsSettingsControl"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ci="http://classisland.tech/schemas/xaml/core"
+    mc:Ignorable="d"
+    d:DesignHeight="760" d:DesignWidth="820">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="4" Spacing="14">
+      <StackPanel Spacing="4" Margin="4,2,4,4">
+        <TextBlock Text="ACGNAI TTS" FontSize="23" FontWeight="SemiBold"/>
+        <TextBlock Text="为 ClassIsland 提供云端语音合成服务" FontSize="13" Opacity="0.68" TextWrapping="Wrap"/>
+      </StackPanel>
+
+      <Border CornerRadius="18" Padding="18" BorderThickness="1"
+              BorderBrush="#38FFFFFF" Background="#18FFFFFF">
+        <StackPanel Spacing="12">
+          <StackPanel Spacing="3">
+            <TextBlock Text="连接" FontSize="16" FontWeight="SemiBold"/>
+            <TextBlock Text="填写 ACGNAI API 服务地址与访问凭证。" FontSize="12" Opacity="0.65"/>
+          </StackPanel>
+          <StackPanel Spacing="5">
+            <TextBlock Text="API Base URL" FontWeight="Medium"/>
+            <TextBox Text="{Binding Settings.ApiBaseUrl, Mode=TwoWay}" Watermark="https://www.acgnai.top/tts/v1"/>
+          </StackPanel>
+          <StackPanel Spacing="5">
+            <TextBlock Text="API Key" FontWeight="Medium"/>
+            <TextBox PasswordChar="●" Text="{Binding Settings.ApiKey, Mode=TwoWay}" Watermark="aih_..."/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border CornerRadius="18" Padding="18" BorderThickness="1"
+              BorderBrush="#38FFFFFF" Background="#18FFFFFF">
+        <StackPanel Spacing="12">
+          <StackPanel Spacing="3">
+            <TextBlock Text="语音模型" FontSize="16" FontWeight="SemiBold"/>
+            <TextBlock Text="选择模型并指定用于合成的角色音色。" FontSize="12" Opacity="0.65"/>
+          </StackPanel>
+          <StackPanel Spacing="5">
+            <TextBlock Text="模型 ID" FontWeight="Medium"/>
+            <TextBox Text="{Binding Settings.ModelId, Mode=TwoWay}" Watermark="例如 gsv"/>
+          </StackPanel>
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <ComboBox Grid.Column="0" ItemsSource="{Binding AvailableModels}"
+                      SelectedItem="{Binding SelectedModel, Mode=TwoWay}"
+                      PlaceholderText="选择已获取的模型" HorizontalAlignment="Stretch"/>
+            <Button Grid.Column="1" Content="获取模型" Click="RefreshModels_OnClick"
+                    VerticalAlignment="Center"/>
+          </Grid>
+          <StackPanel Spacing="5">
+            <TextBlock Text="音色" FontWeight="Medium"/>
+            <TextBox Text="{Binding Settings.Voice, Mode=TwoWay}" Watermark="角色名#声音ID，例如 芙宁娜#42"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border CornerRadius="18" Padding="18" BorderThickness="1"
+              BorderBrush="#38FFFFFF" Background="#18FFFFFF">
+        <StackPanel Spacing="12">
+          <StackPanel Spacing="3">
+            <TextBlock Text="音频输出" FontSize="16" FontWeight="SemiBold"/>
+            <TextBlock Text="WAV 通常具有更好的兼容性；也可按服务端支持情况使用 MP3。" FontSize="12" Opacity="0.65" TextWrapping="Wrap"/>
+          </StackPanel>
+          <StackPanel Spacing="5">
+            <TextBlock Text="输出格式" FontWeight="Medium"/>
+            <ComboBox SelectedIndex="{Binding Settings.ResponseFormat, Mode=TwoWay}">
+              <ComboBoxItem Content="wav"/>
+              <ComboBoxItem Content="mp3"/>
+            </ComboBox>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border CornerRadius="18" Padding="18" BorderThickness="1"
+              BorderBrush="#38FFFFFF" Background="#18FFFFFF">
+        <StackPanel Spacing="9">
+          <TextBlock Text="扩展参数" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Text="可选 JSON 对象。字段会合并到请求体顶层，例如 textLanguage。" FontSize="12" Opacity="0.65" TextWrapping="Wrap"/>
+          <TextBox Text="{Binding Settings.ExtraParametersJson, Mode=TwoWay}"
+                   AcceptsReturn="True" TextWrapping="Wrap" MinHeight="100"
+                   Watermark="{ &quot;textLanguage&quot;: &quot;zh&quot; }"/>
+        </StackPanel>
+      </Border>
+
+      <Border CornerRadius="14" Padding="14" BorderThickness="1"
+              BorderBrush="#30FFFFFF" Background="#12FFFFFF">
+        <StackPanel Spacing="7">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+            <ProgressBar Width="90" Height="5" IsIndeterminate="True" IsVisible="{Binding IsBusy}" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Text="{Binding StatusMessage}" TextWrapping="Wrap" FontSize="12"/>
+          </Grid>
+          <TextBlock Text="提醒触发与朗读内容由 ClassIsland 管理；本插件负责请求合成并交由 ClassIsland 音频服务播放。"
+                     FontSize="11" Opacity="0.62" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</ci:SpeechProviderControlBase>
