@@ -1,0 +1,11 @@
+id: AcgnaiTtsClassIsland
+name: ACGNAI TTS
+description: 将 ACGNAI TTS 接入 ClassIsland 原生语音服务
+entranceAssembly: "AcgnaiTtsClassIsland.dll"
+url: https://github.com/Vertors-awa/ACGNAI-TTS-ClassIsland
+version: 1.0.0.0
+apiVersion: 2.0.0.0
+author: Vertors-awa
+repoOwner: Vertors-awa
+repoName: ACGNAI-TTS-ClassIsland
+assetsRoot: main/AcgnaiTtsClassIsland
